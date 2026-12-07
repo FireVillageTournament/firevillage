@@ -1582,91 +1582,214 @@
           </div>
         </div>
 
-        <!-- Step 4: Payment -->
-        <div class="form-step" id="step4">
-          <div class="step-header">
-            <h2 class="step-title">
-              <i class="fas fa-credit-card"></i>
-              Payment & Verification
-            </h2>
-            <p class="step-description">Complete payment and upload proof</p>
-          </div>
+       <!-- Step 4: Payment & Verification -->
+<div class="form-step" id="step4">
 
-          <div class="fee-display">
-            <div class="fee-label">Registration Fee</div>
-            <div class="fee-amount" id="displayFeeAmount">₹0</div>
-          </div>
-
-          <div class="payment-methods">
-  <div class="payment-method">
-    <div class="payment-method-icon">
-      <i class="fas fa-shield-alt"></i>
-    </div>
-
-    <h3 class="payment-method-title">
-      Razorpay Payment Gateway
-    </h3>
-
-    <p class="payment-method-subtitle">
-      Fast, Safe & Secure Payment via Razorpay
-    </p>
-
-    <a href="https://rzp.io/rzp/n3Epqvrs"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="cashfree-btn">
-      <i class="fas fa-lock"></i>
-      Pay Securely
-    </a>
-
-    <p class="payment-method-subtitle"
-       style="margin-top: 12px; font-size: 12px;">
-      Pay using UPI, Debit Card, Credit Card or Net Banking,
-      subject to availability.
-    </p>
-
-    <p style="font-size: 12px; margin-top: 10px;">
-      After successful payment, send your payment screenshot
-      on WhatsApp to confirm your tournament slot.
+  <!-- Section Header -->
+  <div class="step-header">
+    <h2 class="step-title">
+      <i class="fas fa-credit-card"></i>
+      Payment & Verification
+    </h2>
+    <p class="step-description">
+      Complete your registration payment and submit your transaction details.
     </p>
   </div>
+
+  <!-- Registration Fee -->
+  <div class="fee-display">
+    <div class="fee-label">Total Registration Fee</div>
+    <div class="fee-amount" id="displayFeeAmount">₹0</div>
+    <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 8px;">
+      One-time payment per team
+    </p>
+  </div>
+
+  <!-- Payment Methods -->
+  <div class="payment-methods">
+
+    <!-- Razorpay Payment Gateway -->
+    <div class="payment-method">
+
+      <div class="payment-method-icon" style="color: #3395ff;">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+
+      <h3 class="payment-method-title">
+        Razorpay Payment Gateway
+      </h3>
+
+      <span style="display: inline-block; background: rgba(16,185,129,0.12); color: #10b981; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 12px;">
+        <i class="fas fa-check-circle"></i>
+        RECOMMENDED
+      </span>
+
+      <p class="payment-method-subtitle">
+        Fast, simple and secure online payment powered by Razorpay.
+      </p>
+
+      <a href="https://rzp.io/rzp/n3Epqvrs"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="cashfree-btn"
+         style="width: 100%; justify-content: center;">
+        <i class="fas fa-lock"></i>
+        Pay Securely Now
+        <i class="fas fa-external-link-alt"></i>
+      </a>
+
+      <!-- Supported Payment Methods -->
+      <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 12px; color: var(--text-tertiary);">
+        <span>
+          <i class="fas fa-mobile-alt"></i> UPI
+        </span>
+        <span>
+          <i class="fas fa-credit-card"></i> Cards
+        </span>
+        <span>
+          <i class="fas fa-university"></i> Net Banking
+        </span>
+      </div>
+
+      <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 12px;">
+        Payment options are subject to availability.
+      </p>
+
+    </div>
+
+    <!-- Direct UPI Payment -->
+    <div class="payment-method">
+
+      <div class="payment-method-icon">
+        <i class="fas fa-qrcode"></i>
+      </div>
+
+      <h3 class="payment-method-title">
+        Direct UPI Payment
+      </h3>
+
+      <span style="display: inline-block; background: rgba(250,204,21,0.12); color: var(--primary); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 12px;">
+        ALTERNATIVE METHOD
+      </span>
+
+      <p class="payment-method-subtitle">
+        Pay using Google Pay, PhonePe, Paytm or any UPI application.
+      </p>
+
+      <div class="upi-id" style="overflow-wrap: anywhere;">
+        sarush066-1@oksbi
+      </div>
+
+      <button type="button"
+              class="copy-btn"
+              onclick="copyUPI('sarush066-1@oksbi')">
+        <i class="fas fa-copy"></i>
+        Copy UPI ID
+      </button>
+
+      <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 12px;">
+        Copy the UPI ID, open your payment app and pay the exact registration fee.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Payment Instructions -->
+  <div style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.3); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+
+    <h3 style="font-size: 15px; color: #60a5fa; margin-bottom: 12px;">
+      <i class="fas fa-info-circle"></i>
+      Important Payment Instructions
+    </h3>
+
+    <ol style="padding-left: 20px; font-size: 13px; color: var(--text-secondary); line-height: 1.9;">
+      <li>Select any one payment method.</li>
+      <li>Pay the exact tournament registration fee.</li>
+      <li>Take a screenshot of your successful payment.</li>
+      <li>Enter your Transaction ID or UTR number below.</li>
+      <li>Complete and submit your team registration.</li>
+      <li>Send your payment screenshot and team name to the organizer via WhatsApp.</li>
+    </ol>
+
+  </div>
+
+  <!-- Transaction Verification -->
+  <div class="form-grid">
+
+    <div class="form-group full-width">
+
+      <label class="form-label" for="transactionRef">
+        <i class="fas fa-hashtag"></i>
+        Transaction ID / UTR Number
+        <span class="required">*</span>
+      </label>
+
+      <input type="text"
+             class="form-input"
+             id="transactionRef"
+             placeholder="Enter your Transaction ID or UTR number"
+             autocomplete="off"
+             required>
+
+      <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 4px;">
+        Enter the transaction reference available in your payment receipt.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- WhatsApp Verification Notice -->
+  <div style="display: flex; align-items: flex-start; gap: 12px; background: rgba(37,211,102,0.08); border: 1px solid rgba(37,211,102,0.3); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+
+    <i class="fab fa-whatsapp"
+       style="font-size: 28px; color: #25d366;">
+    </i>
+
+    <div>
+      <h4 style="font-size: 14px; color: #25d366; margin-bottom: 6px;">
+        WhatsApp Payment Verification
+      </h4>
+
+      <p style="font-size: 13px; color: var(--text-secondary);">
+        After submitting your registration, send your payment screenshot
+        along with your team name on WhatsApp. Your tournament slot will
+        be confirmed only after successful payment verification by the admin.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Payment Warning -->
+  <div style="background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); border-radius: 8px; padding: 14px; font-size: 12px; color: var(--warning);">
+
+    <i class="fas fa-exclamation-triangle"></i>
+    Do not make duplicate payments. Fake payment screenshots or invalid
+    transaction details may result in disqualification.
+
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="form-navigation">
+
+    <button type="button"
+            class="btn btn-secondary"
+            onclick="prevStep()">
+      <i class="fas fa-arrow-left"></i>
+      Previous
+    </button>
+
+    <button type="button"
+            class="btn btn-primary"
+            onclick="nextStep()">
+      Review & Continue
+      <i class="fas fa-arrow-right"></i>
+    </button>
+
+  </div>
+
 </div>
-
-            <div class="payment-method">
-              <div class="payment-method-icon">
-                <i class="fas fa-qrcode"></i>
-              </div>
-              <h3 class="payment-method-title">UPI Payment</h3>
-              <p class="payment-method-subtitle">Pay via UPI ID</p>
-              <div class="upi-id">sarush066-1@oksbi</div>
-              <button type="button" class="copy-btn" onclick="copyUPI('firevillage.in@gmail.com')">
-                <i class="fas fa-copy"></i>
-                Copy UPI ID
-              </button>
-            </div>
-          </div>
-
-          <div class="form-grid">
-            <div class="form-group full-width">
-              <label class="form-label">
-                <i class="fas fa-hashtag"></i>
-                Transaction Reference / UTR <span class="required">*</span>
-              </label>
-              <input type="text" class="form-input" id="transactionRef" placeholder="Enter transaction ID" required>
-            </div>
-          </div>
-
-          <div class="form-navigation">
-            <button type="button" class="btn btn-secondary" onclick="prevStep()">
-              <i class="fas fa-arrow-left"></i>
-              Previous
-            </button>
-            <button type="button" class="btn btn-primary" onclick="nextStep()">
-              Next Step
-              <i class="fas fa-arrow-right"></i>
-            </button>
-          </div>
-        </div>
 
         <!-- Step 5: Review & Submit -->
         <div class="form-step" id="step5">
