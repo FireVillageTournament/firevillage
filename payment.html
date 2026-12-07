@@ -1591,19 +1591,31 @@
       <i class="fas fa-credit-card"></i>
       Payment & Verification
     </h2>
+
     <p class="step-description">
-      Complete your payment to secure your tournament slot.
+      Complete your payment and verify your registration
+      to secure your tournament slot.
     </p>
   </div>
 
   <!-- Registration Fee -->
   <div class="fee-display">
-    <div class="fee-label">Total Registration Fee</div>
-    <div class="fee-amount" id="displayFeeAmount">₹0</div>
 
-    <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 8px;">
+    <div class="fee-label">
+      TOTAL REGISTRATION FEE
+    </div>
+
+    <div class="fee-amount" id="displayFeeAmount">
+      ₹0
+    </div>
+
+    <p style="
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 8px;">
       One-time registration fee per team
     </p>
+
   </div>
 
   <!-- Payment Methods -->
@@ -1629,49 +1641,89 @@
         font-size: 11px;
         font-weight: 700;
         margin-bottom: 12px;">
+
         <i class="fas fa-check-circle"></i>
         RECOMMENDED
+
       </span>
 
       <p class="payment-method-subtitle">
-        Fast and secure online payments powered by Razorpay.
+        Fast and secure online payment powered by Razorpay.
       </p>
 
-      <!-- Official Razorpay Payment Button -->
+      <!-- NEW OFFICIAL RAZORPAY PAYMENT BUTTON -->
       <div style="
         display: flex;
         justify-content: center;
         align-items: center;
-        margin: 20px 0;">
+        margin: 20px 0;
+        width: 100%;">
 
-        <script
-          src="https://checkout.razorpay.com/v1/payment-button.js"
-          data-payment_button_id="pl_U9CogM3xcA9Vrh"
-          async>
-        </script>
+        <iframe
+          title="Razorpay Secure Payment"
+          style="
+            width: 100%;
+            max-width: 300px;
+            height: 100px;
+            border: none;
+            background: transparent;"
+          allow="payment"
+          srcdoc='
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+              <meta charset="UTF-8">
+              <meta name="viewport"
+                    content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  margin: 0;
+                  padding: 10px 0;
+                  background: transparent;
+                  text-align: center;
+                }
+              </style>
+            </head>
+            <body>
+
+              <form>
+                <script
+                  src="https://checkout.razorpay.com/v1/payment-button.js"
+                  data-payment_button_id="pl_U9CogM3xcA9Vrh"
+                  async>
+                </script>
+              </form>
+
+            </body>
+            </html>
+          '>
+        </iframe>
 
       </div>
 
-      <!-- Supported Payment Options -->
+      <!-- Supported Payment Methods -->
       <div style="
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
         gap: 14px;
-        margin-top: 16px;
+        margin-top: 10px;
         font-size: 12px;
         color: var(--text-tertiary);">
 
         <span>
-          <i class="fas fa-mobile-alt"></i> UPI
+          <i class="fas fa-mobile-alt"></i>
+          UPI
         </span>
 
         <span>
-          <i class="fas fa-credit-card"></i> Cards
+          <i class="fas fa-credit-card"></i>
+          Cards
         </span>
 
         <span>
-          <i class="fas fa-university"></i> Net Banking
+          <i class="fas fa-university"></i>
+          Net Banking
         </span>
 
       </div>
@@ -1680,9 +1732,11 @@
         font-size: 11px;
         color: var(--text-tertiary);
         margin-top: 16px;">
+
         <i class="fas fa-lock"></i>
         Secure checkout powered by Razorpay.
         Payment options are subject to availability.
+
       </p>
 
     </div>
@@ -1707,11 +1761,14 @@
         font-size: 11px;
         font-weight: 700;
         margin-bottom: 12px;">
+
         ALTERNATIVE METHOD
+
       </span>
 
       <p class="payment-method-subtitle">
-        Pay using Google Pay, PhonePe, Paytm or any UPI app.
+        Pay using Google Pay, PhonePe, Paytm,
+        BHIM or any supported UPI application.
       </p>
 
       <div class="upi-id" style="overflow-wrap: anywhere;">
@@ -1732,8 +1789,10 @@
         font-size: 12px;
         color: var(--text-tertiary);
         margin-top: 14px;">
+
         Copy the UPI ID and pay the exact registration fee
         using your preferred UPI application.
+
       </p>
 
     </div>
@@ -1754,7 +1813,7 @@
       margin-bottom: 12px;">
 
       <i class="fas fa-info-circle"></i>
-      How to Complete Your Payment
+      How to Complete Your Registration
 
     </h3>
 
@@ -1764,12 +1823,34 @@
       color: var(--text-secondary);
       line-height: 2;">
 
-      <li>Choose Razorpay or Direct UPI Payment.</li>
-      <li>Pay the exact tournament registration fee.</li>
-      <li>Save a screenshot of your successful payment.</li>
-      <li>Enter your Payment ID or UTR number below.</li>
-      <li>Review and submit your team registration.</li>
-      <li>Send your payment screenshot on WhatsApp.</li>
+      <li>
+        Select Razorpay or Direct UPI Payment.
+      </li>
+
+      <li>
+        Pay the exact tournament registration fee.
+      </li>
+
+      <li>
+        Take a screenshot of your successful payment.
+      </li>
+
+      <li>
+        Enter your Payment ID or UTR number below.
+      </li>
+
+      <li>
+        Review and submit your team registration.
+      </li>
+
+      <li>
+        Send your payment screenshot and team name
+        on WhatsApp at <strong>+91 9805871693</strong>.
+      </li>
+
+      <li>
+        Wait for payment verification and slot confirmation.
+      </li>
 
     </ol>
 
@@ -1783,7 +1864,9 @@
       <label class="form-label" for="transactionRef">
 
         <i class="fas fa-hashtag"></i>
+
         Payment ID / Transaction ID / UTR
+
         <span class="required">*</span>
 
       </label>
@@ -1792,7 +1875,7 @@
         type="text"
         class="form-input"
         id="transactionRef"
-        placeholder="Enter Razorpay Payment ID or UPI UTR"
+        placeholder="Enter your Payment ID or UTR number"
         autocomplete="off"
         spellcheck="false"
         required>
@@ -1802,8 +1885,8 @@
         color: var(--text-tertiary);
         margin-top: 4px;">
 
-        Enter the unique payment reference from your
-        successful payment receipt.
+        Enter the unique transaction reference available
+        on your successful payment receipt.
 
       </p>
 
@@ -1811,95 +1894,270 @@
 
   </div>
 
-  <!-- WhatsApp Verification -->
+  <!-- WhatsApp Payment Verification -->
   <div style="
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    background: rgba(37,211,102,0.08);
-    border: 1px solid rgba(37,211,102,0.3);
-    border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 20px;">
+    background: rgba(37,211,102,0.07);
+    border: 1px solid rgba(37,211,102,0.35);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;">
 
-    <i class="fab fa-whatsapp"
-       style="font-size: 32px; color: #25d366;">
-    </i>
+    <!-- WhatsApp Header -->
+    <div style="
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;">
 
-    <div>
+      <div style="
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: rgba(37,211,102,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;">
 
-      <h4 style="
-        font-size: 15px;
-        color: #25d366;
-        margin-bottom: 6px;">
+        <i class="fab fa-whatsapp"
+           style="font-size: 32px; color: #25d366;">
+        </i>
 
-        WhatsApp Payment Verification
+      </div>
 
-      </h4>
+      <div>
+
+        <h3 style="
+          font-size: 16px;
+          font-weight: 700;
+          color: #25d366;">
+
+          WhatsApp Verification
+
+        </h3>
+
+        <p style="
+          font-size: 12px;
+          color: var(--text-tertiary);">
+
+          FireVillage Gaming Support
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <p style="
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;">
+
+      After submitting your registration, you must send
+      your successful payment screenshot to our official
+      WhatsApp number for manual payment verification.
+
+    </p>
+
+    <!-- Required Verification Details -->
+    <div style="
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;">
 
       <p style="
         font-size: 13px;
-        color: var(--text-secondary);
-        line-height: 1.7;">
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 10px;">
 
-        After completing your registration, send your
-        successful payment screenshot, team name and
-        transaction reference to the FireVillage organizer
-        via WhatsApp.
-
-        Your tournament slot will be confirmed after
-        successful payment verification by the admin.
+        Send the following details:
 
       </p>
 
+      <div style="
+        font-size: 13px;
+        color: var(--text-secondary);
+        line-height: 2.2;">
+
+        <div>
+          <i class="fas fa-check-circle"
+             style="color: #25d366;"></i>
+          Team Name
+        </div>
+
+        <div>
+          <i class="fas fa-check-circle"
+             style="color: #25d366;"></i>
+          Captain Name
+        </div>
+
+        <div>
+          <i class="fas fa-check-circle"
+             style="color: #25d366;"></i>
+          Tournament Name
+        </div>
+
+        <div>
+          <i class="fas fa-check-circle"
+             style="color: #25d366;"></i>
+          Payment ID / UTR Number
+        </div>
+
+        <div>
+          <i class="fas fa-check-circle"
+             style="color: #25d366;"></i>
+          Successful Payment Screenshot
+        </div>
+
+      </div>
+
     </div>
+
+    <!-- Official WhatsApp Number -->
+    <div style="
+      text-align: center;
+      margin-bottom: 16px;">
+
+      <p style="
+        font-size: 11px;
+        letter-spacing: 1px;
+        font-weight: 600;
+        color: var(--text-tertiary);
+        margin-bottom: 5px;">
+
+        OFFICIAL VERIFICATION NUMBER
+
+      </p>
+
+      <div style="
+        font-size: 22px;
+        font-weight: 800;
+        color: #25d366;">
+
+        +91 9805871693
+
+      </div>
+
+    </div>
+
+    <!-- Direct WhatsApp Button -->
+    <a
+      href="https://wa.me/919805871693?text=Hello%20FireVillage%20Gaming%2C%20I%20have%20completed%20my%20tournament%20registration%20and%20payment.%0A%0ATeam%20Name%3A%20%0ACaptain%20Name%3A%20%0ATournament%20Name%3A%20%0APayment%20ID%20or%20UTR%3A%20%0A%0APlease%20verify%20my%20payment%20and%20confirm%20my%20tournament%20slot."
+      target="_blank"
+      rel="noopener noreferrer"
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+        background: linear-gradient(135deg,#25d366,#128c7e);
+        color: #ffffff;
+        padding: 15px 18px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;">
+
+      <i class="fab fa-whatsapp" style="font-size: 22px;"></i>
+
+      Send Payment Proof on WhatsApp
+
+      <i class="fas fa-external-link-alt"></i>
+
+    </a>
+
+    <p style="
+      font-size: 11px;
+      color: var(--text-tertiary);
+      text-align: center;
+      margin-top: 12px;">
+
+      Click the button and manually attach your
+      successful payment screenshot in WhatsApp.
+
+    </p>
 
   </div>
 
-  <!-- Payment Status Notice -->
+  <!-- Pending Verification Notice -->
   <div style="
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
     background: rgba(250,204,21,0.06);
     border: 1px solid rgba(250,204,21,0.25);
     border-radius: 10px;
     padding: 16px;
     margin-bottom: 16px;">
 
-    <h4 style="
-      font-size: 14px;
-      color: var(--primary);
-      margin-bottom: 6px;">
+    <i class="fas fa-clock"
+       style="
+         font-size: 22px;
+         color: var(--primary);
+         margin-top: 4px;">
+    </i>
 
-      <i class="fas fa-clock"></i>
-      Manual Payment Verification
+    <div>
 
-    </h4>
+      <h4 style="
+        font-size: 14px;
+        color: var(--primary);
+        margin-bottom: 6px;">
 
-    <p style="
-      font-size: 12px;
-      color: var(--text-secondary);">
+        Payment Verification Pending
 
-      Registration does not guarantee slot confirmation.
-      Your team will be approved once the admin verifies
-      your payment details.
+      </h4>
 
-    </p>
+      <p style="
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--text-secondary);">
+
+        Your tournament slot will be confirmed only after
+        the FireVillage admin successfully verifies your
+        payment and registration details.
+
+        Registration alone does not guarantee a confirmed slot.
+
+      </p>
+
+    </div>
 
   </div>
 
   <!-- Payment Warning -->
   <div style="
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
     background: rgba(239,68,68,0.06);
     border: 1px solid rgba(239,68,68,0.25);
     border-radius: 8px;
     padding: 14px;
     font-size: 12px;
+    line-height: 1.7;
     color: #f87171;">
 
-    <i class="fas fa-exclamation-triangle"></i>
+    <i class="fas fa-exclamation-triangle"
+       style="margin-top: 4px;">
+    </i>
 
-    Do not make duplicate payments. Fake payment
-    screenshots or fraudulent transaction details
-    may result in permanent disqualification.
+    <div>
+
+      <strong>Important Notice:</strong>
+
+      Do not make duplicate payments. Fake payment
+      screenshots, invalid transaction references or
+      fraudulent activities may result in permanent
+      disqualification from FireVillage tournaments.
+
+    </div>
 
   </div>
 
@@ -1929,7 +2187,6 @@
   </div>
 
 </div>
-
         <!-- Step 5: Review & Submit -->
         <div class="form-step" id="step5">
           <div class="step-header">
