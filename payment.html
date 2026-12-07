@@ -1582,7 +1582,7 @@
           </div>
         </div>
 
-       <!-- Step 4: Payment & Verification -->
+<!-- Step 4: Payment & Verification -->
 <div class="form-step" id="step4">
 
   <!-- Section Header -->
@@ -1592,7 +1592,7 @@
       Payment & Verification
     </h2>
     <p class="step-description">
-      Complete your registration payment and submit your transaction details.
+      Complete your payment to secure your tournament slot.
     </p>
   </div>
 
@@ -1600,8 +1600,9 @@
   <div class="fee-display">
     <div class="fee-label">Total Registration Fee</div>
     <div class="fee-amount" id="displayFeeAmount">₹0</div>
+
     <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 8px;">
-      One-time payment per team
+      One-time registration fee per team
     </p>
   </div>
 
@@ -1619,39 +1620,68 @@
         Razorpay Payment Gateway
       </h3>
 
-      <span style="display: inline-block; background: rgba(16,185,129,0.12); color: #10b981; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 12px;">
+      <span style="
+        display: inline-block;
+        background: rgba(16,185,129,0.12);
+        color: #10b981;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 12px;">
         <i class="fas fa-check-circle"></i>
         RECOMMENDED
       </span>
 
       <p class="payment-method-subtitle">
-        Fast, simple and secure online payment powered by Razorpay.
+        Fast and secure online payments powered by Razorpay.
       </p>
 
-      <a href="https://rzp.io/rzp/n3Epqvrs"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="cashfree-btn"
-         style="width: 100%; justify-content: center;">
-        <i class="fas fa-lock"></i>
-        Pay Securely Now
-        <i class="fas fa-external-link-alt"></i>
-      </a>
+      <!-- Official Razorpay Payment Button -->
+      <div style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 20px 0;">
 
-      <!-- Supported Payment Methods -->
-      <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 12px; color: var(--text-tertiary);">
+        <script
+          src="https://checkout.razorpay.com/v1/payment-button.js"
+          data-payment_button_id="pl_U9CogM3xcA9Vrh"
+          async>
+        </script>
+
+      </div>
+
+      <!-- Supported Payment Options -->
+      <div style="
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--text-tertiary);">
+
         <span>
           <i class="fas fa-mobile-alt"></i> UPI
         </span>
+
         <span>
           <i class="fas fa-credit-card"></i> Cards
         </span>
+
         <span>
           <i class="fas fa-university"></i> Net Banking
         </span>
+
       </div>
 
-      <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 12px;">
+      <p style="
+        font-size: 11px;
+        color: var(--text-tertiary);
+        margin-top: 16px;">
+        <i class="fas fa-lock"></i>
+        Secure checkout powered by Razorpay.
         Payment options are subject to availability.
       </p>
 
@@ -1668,27 +1698,42 @@
         Direct UPI Payment
       </h3>
 
-      <span style="display: inline-block; background: rgba(250,204,21,0.12); color: var(--primary); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 12px;">
+      <span style="
+        display: inline-block;
+        background: rgba(250,204,21,0.12);
+        color: var(--primary);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 12px;">
         ALTERNATIVE METHOD
       </span>
 
       <p class="payment-method-subtitle">
-        Pay using Google Pay, PhonePe, Paytm or any UPI application.
+        Pay using Google Pay, PhonePe, Paytm or any UPI app.
       </p>
 
       <div class="upi-id" style="overflow-wrap: anywhere;">
         sarush066-1@oksbi
       </div>
 
-      <button type="button"
-              class="copy-btn"
-              onclick="copyUPI('sarush066-1@oksbi')">
+      <button
+        type="button"
+        class="copy-btn"
+        onclick="copyUPI('sarush066-1@oksbi')">
+
         <i class="fas fa-copy"></i>
         Copy UPI ID
+
       </button>
 
-      <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 12px;">
-        Copy the UPI ID, open your payment app and pay the exact registration fee.
+      <p style="
+        font-size: 12px;
+        color: var(--text-tertiary);
+        margin-top: 14px;">
+        Copy the UPI ID and pay the exact registration fee
+        using your preferred UPI application.
       </p>
 
     </div>
@@ -1696,95 +1741,189 @@
   </div>
 
   <!-- Payment Instructions -->
-  <div style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.3); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+  <div style="
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;">
 
-    <h3 style="font-size: 15px; color: #60a5fa; margin-bottom: 12px;">
+    <h3 style="
+      font-size: 15px;
+      color: #60a5fa;
+      margin-bottom: 12px;">
+
       <i class="fas fa-info-circle"></i>
-      Important Payment Instructions
+      How to Complete Your Payment
+
     </h3>
 
-    <ol style="padding-left: 20px; font-size: 13px; color: var(--text-secondary); line-height: 1.9;">
-      <li>Select any one payment method.</li>
+    <ol style="
+      padding-left: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 2;">
+
+      <li>Choose Razorpay or Direct UPI Payment.</li>
       <li>Pay the exact tournament registration fee.</li>
-      <li>Take a screenshot of your successful payment.</li>
-      <li>Enter your Transaction ID or UTR number below.</li>
-      <li>Complete and submit your team registration.</li>
-      <li>Send your payment screenshot and team name to the organizer via WhatsApp.</li>
+      <li>Save a screenshot of your successful payment.</li>
+      <li>Enter your Payment ID or UTR number below.</li>
+      <li>Review and submit your team registration.</li>
+      <li>Send your payment screenshot on WhatsApp.</li>
+
     </ol>
 
   </div>
 
-  <!-- Transaction Verification -->
+  <!-- Transaction Details -->
   <div class="form-grid">
 
     <div class="form-group full-width">
 
       <label class="form-label" for="transactionRef">
+
         <i class="fas fa-hashtag"></i>
-        Transaction ID / UTR Number
+        Payment ID / Transaction ID / UTR
         <span class="required">*</span>
+
       </label>
 
-      <input type="text"
-             class="form-input"
-             id="transactionRef"
-             placeholder="Enter your Transaction ID or UTR number"
-             autocomplete="off"
-             required>
+      <input
+        type="text"
+        class="form-input"
+        id="transactionRef"
+        placeholder="Enter Razorpay Payment ID or UPI UTR"
+        autocomplete="off"
+        spellcheck="false"
+        required>
 
-      <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 4px;">
-        Enter the transaction reference available in your payment receipt.
+      <p style="
+        font-size: 12px;
+        color: var(--text-tertiary);
+        margin-top: 4px;">
+
+        Enter the unique payment reference from your
+        successful payment receipt.
+
       </p>
 
     </div>
 
   </div>
 
-  <!-- WhatsApp Verification Notice -->
-  <div style="display: flex; align-items: flex-start; gap: 12px; background: rgba(37,211,102,0.08); border: 1px solid rgba(37,211,102,0.3); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+  <!-- WhatsApp Verification -->
+  <div style="
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(37,211,102,0.08);
+    border: 1px solid rgba(37,211,102,0.3);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;">
 
     <i class="fab fa-whatsapp"
-       style="font-size: 28px; color: #25d366;">
+       style="font-size: 32px; color: #25d366;">
     </i>
 
     <div>
-      <h4 style="font-size: 14px; color: #25d366; margin-bottom: 6px;">
+
+      <h4 style="
+        font-size: 15px;
+        color: #25d366;
+        margin-bottom: 6px;">
+
         WhatsApp Payment Verification
+
       </h4>
 
-      <p style="font-size: 13px; color: var(--text-secondary);">
-        After submitting your registration, send your payment screenshot
-        along with your team name on WhatsApp. Your tournament slot will
-        be confirmed only after successful payment verification by the admin.
+      <p style="
+        font-size: 13px;
+        color: var(--text-secondary);
+        line-height: 1.7;">
+
+        After completing your registration, send your
+        successful payment screenshot, team name and
+        transaction reference to the FireVillage organizer
+        via WhatsApp.
+
+        Your tournament slot will be confirmed after
+        successful payment verification by the admin.
+
       </p>
+
     </div>
+
+  </div>
+
+  <!-- Payment Status Notice -->
+  <div style="
+    background: rgba(250,204,21,0.06);
+    border: 1px solid rgba(250,204,21,0.25);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;">
+
+    <h4 style="
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 6px;">
+
+      <i class="fas fa-clock"></i>
+      Manual Payment Verification
+
+    </h4>
+
+    <p style="
+      font-size: 12px;
+      color: var(--text-secondary);">
+
+      Registration does not guarantee slot confirmation.
+      Your team will be approved once the admin verifies
+      your payment details.
+
+    </p>
 
   </div>
 
   <!-- Payment Warning -->
-  <div style="background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); border-radius: 8px; padding: 14px; font-size: 12px; color: var(--warning);">
+  <div style="
+    background: rgba(239,68,68,0.06);
+    border: 1px solid rgba(239,68,68,0.25);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 12px;
+    color: #f87171;">
 
     <i class="fas fa-exclamation-triangle"></i>
-    Do not make duplicate payments. Fake payment screenshots or invalid
-    transaction details may result in disqualification.
+
+    Do not make duplicate payments. Fake payment
+    screenshots or fraudulent transaction details
+    may result in permanent disqualification.
 
   </div>
 
   <!-- Navigation Buttons -->
   <div class="form-navigation">
 
-    <button type="button"
-            class="btn btn-secondary"
-            onclick="prevStep()">
+    <button
+      type="button"
+      class="btn btn-secondary"
+      onclick="prevStep()">
+
       <i class="fas fa-arrow-left"></i>
       Previous
+
     </button>
 
-    <button type="button"
-            class="btn btn-primary"
-            onclick="nextStep()">
+    <button
+      type="button"
+      class="btn btn-primary"
+      onclick="nextStep()">
+
       Review & Continue
       <i class="fas fa-arrow-right"></i>
+
     </button>
 
   </div>
