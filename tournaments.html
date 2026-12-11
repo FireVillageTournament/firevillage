@@ -1,590 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Esports Tournaments - Fire Village Gaming</title>
-  <meta name="description" content="Join India's best esports tournaments for BGMI, Valorant, Free Fire, and more.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Browse Free Fire tournaments and register your squad with Fire Village.">
+  <title>Free Fire Tournaments | Fire Village</title>
   <link rel="icon" href="./assets/logo.png" type="image/png">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+  <link rel="stylesheet" href="./assets/css/theme-2027.css">
   <style>
-    :root {
-      --fire-yellow: #facc15;
-      --fire-orange: #f59e0b;
-      --fire-red: #ef4444;
-      --fire-dark: #0f0f0f;
-      --fire-gray: #1f2937;
-      --fire-light: #374151;
-      --fire-bg: #111827;
-      --font-head: 'Oswald', sans-serif;
-      --font-body: 'Poppins', sans-serif;
+    .qr-main {
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      padding: clamp(16px, 4vw, 48px);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--fire-dark);
-      color: #fff;
-      min-height: 100vh;
-      overflow-x: hidden;
+    .qr-card {
+      width: min(100%, 850px);
+      min-height: 480px;
+      display: grid;
+      align-items: end;
+      padding: clamp(24px, 6vw, 60px);
+      background:
+        linear-gradient(90deg, #0a0b09 8%, #0a0b09eb 36%, #0a0b094d 100%),
+        url("./assets/inferno-cup-2027-squad-showdown.jpg") center / cover no-repeat,
+        var(--bg-card);
+      border: 1px solid var(--border-glow-lime);
+      border-top: 3px solid var(--accent-lime);
+      clip-path: var(--chamfer-card);
     }
 
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #111; }
-    ::-webkit-scrollbar-thumb { background: var(--fire-orange); border-radius: 3px; }
-
-    a { text-decoration: none; color: inherit; transition: all .3s ease; }
-    img { display: block; max-width: 100%; }
-
-    nav {
-      background: rgba(17,24,39,0.95);
-      backdrop-filter: blur(12px);
-      padding: 0 24px;
-      height: 68px;
+    .qr-brand {
       display: flex;
       align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(250,204,21,0.12);
-    }
-    .nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .logo-wrap img { height: 44px; width: auto; }
-    .logo-wrap span {
-      font-family: var(--font-head);
-      font-size: 1.5rem;
-      color: var(--fire-yellow);
-    }
-    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
-    .nav-links a {
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #d1d5db;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      background: var(--fire-yellow);
-      color: #000;
-    }
-    .nav-links a i { margin-right: 6px; }
-
-    .auth-area { display: flex; align-items: center; gap: 10px; }
-    .btn-login {
-      padding: 8px 18px;
-      border-radius: 8px;
-      color: #d1d5db;
-      font-weight: 500;
-    }
-    .btn-login:hover { color: var(--fire-yellow); }
-    .btn-join {
-      padding: 9px 20px;
-      border-radius: 8px;
-      background: linear-gradient(to right, var(--fire-orange), var(--fire-red));
-      color: #000;
-      font-weight: 700;
-    }
-    .btn-join:hover {
-      background: linear-gradient(to right, var(--fire-yellow), var(--fire-orange));
-      transform: scale(1.05);
-    }
-
-    .user-menu-wrap { position: relative; }
-    .user-btn {
-      background: none;
-      border: 1px solid rgba(250,204,21,0.3);
-      border-radius: 8px;
-      padding: 8px 16px;
-      color: #d1d5db;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .user-btn:hover { border-color: var(--fire-yellow); color: var(--fire-yellow); }
-    .user-dropdown {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: calc(100% + 8px);
-      width: 180px;
-      background: #1f2937;
-      border: 1px solid rgba(250,204,21,0.15);
-      border-radius: 10px;
-      padding: 8px 0;
-      z-index: 200;
-    }
-    .user-dropdown.open { display: block; }
-    .user-dropdown a {
-      display: block;
-      padding: 10px 16px;
-      color: #d1d5db;
-    }
-    .user-dropdown a:hover { background: rgba(255,255,255,0.06); color: var(--fire-yellow); }
-    .user-dropdown a.logout { color: #f87171; }
-
-    .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      color: #d1d5db;
-      font-size: 1.6rem;
-      cursor: pointer;
-    }
-    .mobile-menu {
-      display: none;
-      position: absolute;
-      top: 68px;
-      left: 0;
-      right: 0;
-      background: rgba(10,10,15,0.98);
-      backdrop-filter: blur(16px);
-      padding: 16px;
-      z-index: 999;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      padding: 13px 18px;
-      border-radius: 8px;
-      color: #d1d5db;
-    }
-    .mobile-menu a:hover, .mobile-menu a.active {
-      background: var(--fire-yellow);
-      color: #000;
-    }
-
-    .page-header {
-      padding: 80px 24px 60px;
-      background: linear-gradient(to bottom, rgba(17,24,39,0.9), rgba(15,15,15,1));
-      text-align: center;
-    }
-    .page-title {
-      font-family: var(--font-head);
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      color: var(--fire-yellow);
-    }
-    .page-desc { color: #9ca3af; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
-
-    .filters-wrap {
-      display: flex;
-      justify-content: center;
       gap: 12px;
-      margin: 40px auto;
-      flex-wrap: wrap;
-      padding: 0 24px;
-    }
-    .filter-btn {
-      background: rgba(31,41,55,0.8);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: #d1d5db;
-      padding: 10px 24px;
-      border-radius: 99px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      background: var(--fire-yellow);
-      color: #000;
-      border-color: var(--fire-yellow);
+      color: var(--text-primary);
+      font: 700 1rem var(--font-mono);
+      text-transform: uppercase;
     }
 
-    .tournaments-section { background: #0f1117; padding-bottom: 80px; }
-    .tournaments-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .qr-brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
     }
-    .t-card {
-      background: rgba(0,0,0,0.5);
-      border: 1px solid rgba(250,204,21,0.12);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: all .3s;
-    }
-    .t-card:hover {
-      border-color: rgba(250,204,21,0.4);
-      transform: translateY(-5px);
-    }
-    .t-card-header {
-      padding: 20px 22px 14px;
-      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(239,68,68,0.08));
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .t-card-header h3 {
-      font-family: var(--font-head);
-      font-size: 1.15rem;
-      color: var(--fire-yellow);
-    }
-    .t-status {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 99px;
-    }
-    .t-status.open { background: rgba(34,197,94,0.15); color: #4ade80; }
-    .t-status.upcoming { background: rgba(250,204,21,0.12); color: var(--fire-yellow); }
-    .t-status.full { background: rgba(239,68,68,0.12); color: #f87171; }
-    .t-card-body { padding: 18px 22px; }
-    .t-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .t-meta-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #d1d5db; }
-    .t-meta-item i { color: var(--fire-orange); width: 14px; }
-    .t-prize {
-      font-family: var(--font-head);
-      font-size: 1.3rem;
-      color: var(--fire-yellow);
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .t-prize small { font-size: 0.75rem; color: #9ca3af; display: block; }
-    .t-progress-wrap { margin-bottom: 16px; }
-    .t-progress-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: #9ca3af;
-      margin-bottom: 6px;
-    }
-    .t-progress-bar {
-      height: 6px;
-      background: rgba(255,255,255,0.08);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-    .t-progress-fill {
-      height: 100%;
-      background: linear-gradient(to right, var(--fire-orange), var(--fire-red));
-      width: 0%;
-      transition: width 1s ease;
-    }
-    .btn-register {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 11px;
-      border-radius: 8px;
-      background: linear-gradient(to right, var(--fire-orange), var(--fire-red));
-      color: #000;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-register:hover {
-      background: linear-gradient(to right, var(--fire-yellow), var(--fire-orange));
-    }
-    .btn-register.disabled {
-      background: #374151;
-      color: #6b7280;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-    .no-data {
-      text-align: center;
-      color: #6b7280;
-      padding: 60px;
-      grid-column: 1/-1;
-    }
-    .spinner {
-      display: inline-block;
-      width: 32px;
-      height: 32px;
-      border: 3px solid rgba(250,204,21,0.2);
-      border-top-color: var(--fire-yellow);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .toast {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      background: #1f2937;
-      border: 1px solid rgba(250,204,21,0.3);
-      border-radius: 10px;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 9999;
-      transform: translateY(80px);
-      opacity: 0;
-      transition: all .35s ease;
-      max-width: 340px;
+    .qr-card h1 {
+      margin: 0.28em 0 0.18em;
+      color: var(--accent-lime);
+      font: 900 clamp(2.85rem, 8vw, 5.5rem)/0.95 var(--font-display);
+      text-transform: uppercase;
     }
-    .toast.show { transform: translateY(0); opacity: 1; }
-    .toast.success { border-color: rgba(74,222,128,0.4); }
-    .toast.error { border-color: rgba(248,113,113,0.4); }
-    .toast.success i { color: #4ade80; }
-    .toast.error i { color: #f87171; }
 
-    footer {
-      background: #111827;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding: 32px 24px;
-      text-align: center;
+    .qr-card p {
+      max-width: 35ch;
+      margin: 0 0 24px;
+      color: var(--text-secondary);
     }
-    .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 18px; flex-wrap: wrap; }
-    .footer-links a { color: #9ca3af; font-size: 0.88rem; }
-    .footer-links a:hover { color: var(--fire-yellow); }
-    footer p { color: #4b5563; font-size: 0.82rem; }
 
-    @media (max-width: 1024px) {
-      .nav-links, .auth-area { display: none; }
-      .hamburger { display: block; }
+    .qr-card a:focus-visible {
+      outline: 3px solid var(--text-primary);
+      outline-offset: 4px;
     }
-    @media (max-width: 640px) {
-      .t-meta { grid-template-columns: 1fr; }
+
+    @media (max-width: 600px) {
+      .qr-card {
+        min-height: 430px;
+        background:
+          linear-gradient(0deg, #0a0b09 8%, #0a0b09ed 42%, #0a0b0955 100%),
+          url("./assets/inferno-cup-2027-squad-showdown.jpg") center / cover no-repeat,
+          var(--bg-card);
+      }
     }
   </style>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://firevillagetournament.free.je/tournaments.html">
+  </noscript>
 </head>
-
 <body>
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="logo-wrap">
-        <img src="./assets/logo.png" alt="Fire Village Logo" onerror="this.style.display='none'">
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html"><i class="fas fa-home"></i>Home</a></li>
-        <li><a href="tournaments.html" class="active"><i class="fas fa-trophy"></i>Tournaments</a></li>
-        <li><a href="leaderboard.html"><i class="fas fa-medal"></i>Leaderboard</a></li>
-        <li><a href="teams.html"><i class="fas fa-users"></i>Teams</a></li>
-        <li><a href="register.html"><i class="fas fa-user-plus"></i>Register</a></li>
-        <li><a href="contact.html"><i class="fas fa-envelope"></i>Contact</a></li>
-      </ul>
-      <div class="auth-area" id="authArea"></div>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars" id="hamburgerIcon"></i></button>
-    </div>
-    <!-- Mobile menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html"><i class="fas fa-home" style="margin-right:10px;color:var(--fire-yellow)"></i>Home</a>
-      <a href="tournaments.html" class="active"><i class="fas fa-trophy" style="margin-right:10px;color:var(--fire-yellow)"></i>Tournaments</a>
-      <a href="leaderboard.html"><i class="fas fa-medal" style="margin-right:10px;color:var(--fire-yellow)"></i>Leaderboard</a>
-      <a href="teams.html"><i class="fas fa-users" style="margin-right:10px;color:var(--fire-yellow)"></i>Teams</a>
-      <a href="register.html"><i class="fas fa-user-plus" style="margin-right:10px;color:var(--fire-yellow)"></i>Register</a>
-      <a href="contact.html"><i class="fas fa-envelope" style="margin-right:10px;color:var(--fire-yellow)"></i>Contact</a>
-      <div class="mobile-auth" id="mobileAuthArea"></div>
-    </div>
-  </nav>
-
-  <section class="page-header">
-    <h1 class="page-title">TOURNAMENTS</h1>
-    <p class="page-desc">Join tournaments after payment verification. Only verified teams can register.</p>
-  </section>
-
-  <div class="filters-wrap" id="filters">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="open">Open</button>
-    <button class="filter-btn" data-filter="upcoming">Upcoming</button>
-    <button class="filter-btn" data-filter="full">Full</button>
-  </div>
-
-  <section class="tournaments-section">
-    <div class="tournaments-grid" id="tournamentsContainer">
-      <div style="grid-column:1/-1;text-align:center;padding:40px;"><div class="spinner"></div><p style="margin-top:14px;">Loading tournaments...</p></div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-links">
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="contact.html">Contact Us</a>
-    </div>
-    <p>&copy; <span id="copyright-year"></span> Fire Village Tournament. All rights reserved.</p>
-  </footer>
-
-  <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
-
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-
+  <main class="qr-main">
+    <section class="qr-card" aria-labelledby="qr-title">
+      <div>
+        <div class="qr-brand">
+          <img src="./assets/logo.png" width="48" height="48" alt="">
+          <span>Fire Village</span>
+        </div>
+        <h1 id="qr-title">Free Fire<br>Tournaments</h1>
+        <p>Browse upcoming matches, check available slots, and register your squad.</p>
+        <a class="fv-btn fv-btn-primary" id="tournament-link" href="https://firevillagetournament.free.je/tournaments.html">
+          View Tournaments <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyDFjHR5_D6yQ9tXrEut-3c2o4oA1ddz6hQ",
-      authDomain: "firevillagetournament.firebaseapp.com",
-      projectId: "firevillagetournament",
-      storageBucket: "firevillagetournament.firebasestorage.app",
-      messagingSenderId: "511246704009",
-      appId: "1:511246704009:web:8ae5e484591a64bb735558"
-    };
-
-    let db, auth;
-    let currentUser = null;
-    let tournaments = [];
-
-    firebase.initializeApp(firebaseConfig);
-    db = firebase.firestore();
-    auth = firebase.auth();
-
-    function showToast(msg, type = 'success') {
-      const toast = document.getElementById('toast');
-      toast.querySelector('#toastMsg').textContent = msg;
-      toast.className = `toast ${type}`;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3500);
-    }
-
-    // Unified Navbar Logic
-    const navbar = document.getElementById('navbar');
-    const hamburger = document.getElementById('hamburger');
-    const hamburgerIcon = document.getElementById('hamburgerIcon');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    window.addEventListener('scroll', () => {
-      if(navbar) navbar.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
-
-    if(hamburger) {
-      hamburger.addEventListener('click', () => {
-        const open = mobileMenu.classList.toggle('open');
-        if(hamburgerIcon) hamburgerIcon.className = open ? 'fas fa-times' : 'fas fa-bars';
-      });
-    }
-
-    function renderAuth(user) {
-      const authArea = document.getElementById('authArea');
-      const mobileAuth = document.getElementById('mobileAuthArea');
-      const navRegisterLink = document.querySelector('.nav-links a[href="register.html"]');
-      const mobileNavRegisterLink = document.querySelector('.mobile-menu a[href="register.html"]');
-
-      if (user) {
-        const name = user.displayName || user.email?.split('@')[0] || 'Player';
-        if (navRegisterLink) navRegisterLink.parentElement.style.display = 'none';
-        if (mobileNavRegisterLink) mobileNavRegisterLink.style.display = 'none';
-
-        if(authArea) {
-          authArea.innerHTML = `<div class="user-menu-wrap"><button class="user-btn" id="userBtn"><i class="fas fa-user-circle"></i> <span>${name}</span> <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></button><div class="user-dropdown" id="userDropdown"><a href="profile.html"><i class="fas fa-user"></i> Profile</a><a href="#" id="logoutBtn" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></div></div>`;
-        }
-        if(mobileAuth) {
-          mobileAuth.innerHTML = `<a href="profile.html"><i class="fas fa-user-circle" style="margin-right:10px;color:var(--fire-yellow)"></i>${name}'s Profile</a><a href="#" id="mobileLogout" style="color:#f87171;"><i class="fas fa-sign-out-alt" style="margin-right:10px;"></i>Logout</a>`;
-        }
-
-        document.getElementById('userBtn')?.addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('userDropdown')?.classList.toggle('open'); });
-        document.getElementById('logoutBtn')?.addEventListener('click', (e) => { e.preventDefault(); auth.signOut(); });
-        document.getElementById('mobileLogout')?.addEventListener('click', (e) => { e.preventDefault(); auth.signOut(); });
-      } else {
-        if (navRegisterLink) navRegisterLink.parentElement.style.display = '';
-        if (mobileNavRegisterLink) mobileNavRegisterLink.style.display = '';
-
-        if(authArea) {
-          authArea.innerHTML = `<a href="login.html" class="btn-login"><i class="fas fa-sign-in-alt" style="margin-right:6px;"></i>Login</a><a href="register.html" class="btn-join"><i class="fas fa-user-plus" style="margin-right:6px;"></i>Join Now</a>`;
-        }
-        if(mobileAuth) {
-          mobileAuth.innerHTML = `<a href="login.html"><i class="fas fa-sign-in-alt" style="margin-right:10px;color:var(--fire-yellow)"></i>Login</a><a href="register.html" class="btn-join-mobile"><i class="fas fa-user-plus" style="margin-right:8px;"></i>Join Now</a>`;
-        }
-      }
-      document.addEventListener('click', () => document.getElementById('userDropdown')?.classList.remove('open'));
-    }
-
-    async function loadTournaments() {
-      const container = document.getElementById('tournamentsContainer');
-      try {
-        const snap = await db.collection('tournaments').orderBy('startDate', 'asc').get();
-        tournaments = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        renderTournaments('all');
-      } catch (err) {
-        console.error(err);
-        container.innerHTML = '<div class="no-data"><i class="fas fa-exclamation-triangle"></i><p>Error loading tournaments</p></div>';
-      }
-    }
-
-    function renderTournaments(filter) {
-      const container = document.getElementById('tournamentsContainer');
-      let filtered = [...tournaments];
-      
-      if (filter === 'open') filtered = filtered.filter(t => t.status === 'open' && t.registeredTeams < t.maxTeams);
-      else if (filter === 'upcoming') filtered = filtered.filter(t => t.status === 'upcoming');
-      else if (filter === 'full') filtered = filtered.filter(t => t.registeredTeams >= t.maxTeams);
-      
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="no-data"><i class="fas fa-calendar-times"></i><p>No tournaments found</p></div>';
-        return;
-      }
-
-      container.innerHTML = filtered.map(t => {
-        const isFull = t.registeredTeams >= t.maxTeams;
-        let statusClass = isFull ? 'full' : t.status;
-        let statusLabel = t.status.toUpperCase();
-        if (isFull) { statusLabel = 'FULL'; }
-        const pct = Math.round(((t.registeredTeams || 0) / t.maxTeams) * 100);
-        
-        return `
-          <div class="t-card" style="cursor: pointer;" onclick="window.location.href='tournament-details.html?id=${t.id}'">
-            <div class="t-card-header">
-              <h3>${t.name}</h3>
-              <span class="t-status ${statusClass}">${statusLabel}</span>
-            </div>
-            <div class="t-card-body">
-              <div class="t-meta">
-                <div class="t-meta-item"><i class="fas fa-calendar"></i><span>${new Date(t.startDate).toLocaleDateString()}</span></div>
-                <div class="t-meta-item"><i class="fas fa-gamepad"></i><span>${t.game}</span></div>
-                <div class="t-meta-item"><i class="fas fa-rupee-sign"></i><span>₹${t.fee}</span></div>
-                <div class="t-meta-item"><i class="fas fa-users"></i><span>${t.format || 'Team'}</span></div>
-              </div>
-              <div class="t-prize">₹${t.prizePool?.toLocaleString() || 0}<small>Prize Pool</small></div>
-              <div class="t-progress-wrap">
-                <div class="t-progress-label"><span>Teams</span><span>${t.registeredTeams}/${t.maxTeams}</span></div>
-                <div class="t-progress-bar"><div class="t-progress-fill" style="width:${pct}%"></div></div>
-              </div>
-              <button class="btn-register ${isFull || t.status !== 'open' ? 'disabled' : ''}"
-                onclick="event.stopPropagation(); ${!currentUser ? `window.location.href='login.html'` : `window.location.href='payment.html?tournament=${t.id}'`}">
-                ${!currentUser ? '<i class="fas fa-sign-in-alt"></i> Login to Register' : 
-                  isFull ? '<i class="fas fa-ban"></i> Slots Full' :
-                  t.status !== 'open' ? `<i class="fas fa-clock"></i> ${t.status.charAt(0).toUpperCase() + t.status.slice(1)}` :
-                  '<i class="fas fa-user-plus"></i> Register Now'
-                }
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderTournaments(btn.dataset.filter);
-      });
-    });
-
-    auth.onAuthStateChanged(async (user) => {
-      currentUser = user;
-      renderAuth(user);
-      await loadTournaments();
-    });
-
-    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    window.location.replace(document.getElementById("tournament-link").href);
   </script>
 </body>
 </html>
